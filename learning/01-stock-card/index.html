@@ -15,6 +15,7 @@
     <main class="dashboard">
       <section class="market-overview">
         <h2>Market Overview</h2>
+        <div class="stock-grid">
         <article class="stock-card" data-symbol="RELIANCE">
           <div class="stock-info">
             <h3>Reliance Industries Limited</h3>
@@ -34,10 +35,37 @@
             </p>
           </div>
 
-          <div class="price-change">
+          <div class="price-change positive">
             <span class="change-value">+₹20.00</span>
 
             <span class="change-percent">(+1.35%)</span>
+          </div>
+
+          <small>Simulated Market Data</small>
+        </article>
+        <article class="stock-card" data-symbol="INFY">
+          <div class="stock-info">
+            <h3>Infosys Limited</h3>
+            <span class="stock-symbol">INFY</span>
+            <span class="exchange">NSE</span>
+          </div>
+
+          <div class="price-info">
+            <p>
+              Current Price
+              <span class="current-price">₹1,650.00</span>
+            </p>
+
+            <p>
+              Previous Close
+              <span class="previous-close">₹1,650.00</span>
+            </p>
+          </div>
+
+          <div class="price-change negative">
+            <span class="change-value">₹00.00</span>
+
+            <span class="change-percent">(0.00%)</span>
           </div>
 
           <small>Simulated Market Data</small>
@@ -61,7 +89,7 @@
             </p>
           </div>
 
-          <div class="price-change">
+          <div class="price-change negative">
             <span class="change-value">-₹50.00</span>
 
             <span class="change-percent">(-1.42%)</span>
@@ -69,6 +97,7 @@
 
           <small>Simulated Market Data</small>
         </article>
+        </div>
       </section>
     </main>
     <footer class="site-footer">

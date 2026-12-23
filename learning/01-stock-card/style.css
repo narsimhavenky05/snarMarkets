@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #0b1120;
+  --bg-secondary: #111827;
+  --bg-card: #172033;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --color-positive: #22c55e;
+  --color-negative: #f87171;
+  --color-accent: #38bdf8;
+
+  --border-color: #334155;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.site-header {
+  background-color: var(--bg-secondary);
+  padding: 24px 40px;
+  border-bottom: 1px solid var(--border-color);
+}
+.site-header h1 {
+  color: var(--color-accent);
+  font-size: 28px;
+  font-weight: 700;
+}
+.site-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+}
+.market-overview h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+.stock-card {
+  background-color: var(--bg-card);
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.site-footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.price-info p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.stock-info {
+    margin-bottom: 24px;
+}
+
+.stock-info h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.stock-symbol,
+.exchange {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.stock-symbol {
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+}
+
+.exchange {
+    background-color: #0c4a6e;
+    color: #bae6fd;
+}
+
+.price-info {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.current-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.previous-close {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.current-price,
+.previous-close,
+.change-value,
+.change-percent {
+    font-variant-numeric: tabular-nums;
+}
+
+.price-change {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.positive {
+    color: var(--color-positive);
+}
+
+.negative {
+    color: var(--color-negative);
+}
+
+.neutral {
+    color: var(--text-secondary);
+}
+
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 320px), 1fr)
+  );
+  gap: 24px;
+}
+
+.stock-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stock-card {
+        transition: none;
+    }
+
+    .stock-card:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        padding: 20px;
+    }
+
+    .site-header {
+        padding: 20px;
+    }
+
+    .stock-card {
+        padding: 18px;
+    }
+
+    .current-price {
+        font-size: 20px;
+    }
+
+    .stock-info h3 {
+        font-size: 18px;
+    }
+}
+
+.stock-card small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+    margin-top: 16px;
+}
