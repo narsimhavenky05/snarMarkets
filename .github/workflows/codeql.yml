@@ -26,3 +26,23 @@ jobs:
           build-mode: none
           queries: security-extended
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          output: codeql-results
+      - name: Report and enforce CodeQL findings count
+        run: |
+          python3 - <<'PY'
+          import collections, json, pathlib, sys
+          files=list(pathlib.Path("codeql-results").rglob("*.sarif"))
+          if not files:
+              sys.exit("No CodeQL SARIF results were produced")
+          results=[]
+          for path in files:
+              data=json.loads(path.read_text())
+              for run in data.get("runs", []):
+                  results.extend(run.get("results", []))
+          print(f"CodeQL security findings: {len(results)}")
+          for rule, count in sorted(collections.Counter(r.get("ruleId", "unknown") for r in results).items()):
+              print(f"{rule}: {count}")
+          if results:
+              sys.exit("Security findings require maintainer review")
+          PY
