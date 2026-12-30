@@ -25,3 +25,11 @@ Thumbs.db
 __pycache__/
 *.pyc
 .venv/
+
+# Secrets and local artifacts
+*.pem
+*.key
+*.p12
+*.pfx
+.envrc
+_site/

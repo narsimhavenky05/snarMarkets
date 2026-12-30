@@ -23,7 +23,7 @@ All built-in quotes and historical series are synthetic examples, not exchange d
 
 CSV import accepts up to 100 KB with the header `symbol,price,previous,volume`. Exported quote CSVs additionally include `quote_source`; remove that column before importing a new snapshot. Only known symbols and validated finite prices/volumes are accepted.
 
-No paid APIs, third-party JavaScript dependencies, tracking, or server-side secrets. Local browser storage is not encrypted and is not synchronized across devices. No financial advice or guaranteed returns are provided.
+No paid APIs, third-party JavaScript dependencies, tracking, or server-side secrets. Both pages have strict CSP and integrity-checked assets. See [SECURITY.md](SECURITY.md) for the audit procedure, reporting policy, and remaining hosting limitations. After editing JS or CSS, run `python3 scripts/security_audit.py --refresh-integrity` before committing. Local browser storage is not encrypted and is not synchronized across devices. No financial advice or guaranteed returns are provided.
 
 ## Development
 
@@ -32,7 +32,8 @@ Serve the repository root using a local static server:
 ```sh
 python -m http.server 8000
 # Open http://localhost:8000/
-node --test tests/market-core.test.cjs
+python3 scripts/security_audit.py
+node --test tests/*.test.cjs
 ```
 
 GitHub Pages should publish from the main branch, / (root). The original learning folder is preserved.
